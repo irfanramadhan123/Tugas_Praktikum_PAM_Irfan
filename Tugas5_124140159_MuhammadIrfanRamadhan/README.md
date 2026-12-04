@@ -33,3 +33,29 @@ navController.navigate(tab.route) {
 ```
 
 `popUpTo` membuang layar di atas Home, `launchSingleTop` mencegah tab yang sama dibuka dua kali, dan `saveState` + `restoreState` menjaga isi tab saat dibuka lagi. Sekarang Back dari tab mana pun langsung kembali ke Home.
+
+## Tantangan - Handson 2 dengan Rute Bertipe (toRoute)
+
+Rute string `"detail/{itemId}"` diganti dengan rute bertipe:
+
+```kotlin
+@Serializable object RuteHome
+@Serializable data class RuteDetailItem(val itemId: Int)
+
+NavHost(navController = navController, startDestination = RuteHome) {
+    composable<RuteHome> { HomeListScreen(navController) }
+    composable<RuteDetailItem> { backStackEntry ->
+        val itemId = backStackEntry.toRoute<RuteDetailItem>().itemId
+        DetailItemScreen(navController, itemId)
+    }
+}
+
+// pindah layar
+navController.navigate(RuteDetailItem(item.id))
+```
+
+Untuk itu ditambahkan plugin `kotlin.plugin.serialization` dan pustaka `kotlinx-serialization-core`. `navArgument` dan `getInt` tidak dipakai lagi. Id langsung dibaca sebagai `Int` lewat `toRoute`, dan salah tipe ketahuan saat compile, tidak lagi crash saat aplikasi jalan.
+
+Item Laptop dibuka, id 2 terkirim dengan benar:
+
+![Handson 2 toRoute](SS_Handson2_toRoute.png)
