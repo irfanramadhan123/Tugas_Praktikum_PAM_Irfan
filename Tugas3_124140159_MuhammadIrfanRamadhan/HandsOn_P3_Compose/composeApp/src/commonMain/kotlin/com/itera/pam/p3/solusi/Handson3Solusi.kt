@@ -7,17 +7,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 // Hands-on 3: Product List (lihat slide "P3 - Compose Multiplatform Basics.pdf" hal. 32)
-// Daftar produk (gambar, nama, harga) menggunakan Card + Row + Column.
-// Gambar produk diganti kotak warna karena belum memakai library image loader.
+// Tugas: Tampilkan daftar produk (gambar, nama, harga) menggunakan Card + Row + Column.
 
 data class Produk(val nama: String, val harga: String, val warna: Color)
 
@@ -31,9 +31,10 @@ val daftarProdukContoh = listOf(
 fun ProdukItem(produk: Produk) {
     Card(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
         Row(modifier = Modifier.padding(8.dp)) {
+            // Kotak warna sebagai pengganti gambar produk
             Box(modifier = Modifier.size(80.dp).background(produk.warna))
             Column(modifier = Modifier.padding(start = 12.dp)) {
-                Text(produk.nama, fontWeight = FontWeight.Bold)
+                Text(produk.nama)
                 Text(produk.harga, color = Color.Gray)
             }
         }
@@ -42,9 +43,7 @@ fun ProdukItem(produk: Produk) {
 
 @Composable
 fun Handson3ScreenSolusi() {
-    Column {
-        daftarProdukContoh.forEach { produk ->
-            ProdukItem(produk)
-        }
+    LazyColumn {
+        items(daftarProdukContoh) { produk -> ProdukItem(produk) }
     }
 }
