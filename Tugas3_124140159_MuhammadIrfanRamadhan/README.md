@@ -8,6 +8,7 @@
 
 - `HandsOn_P3_Compose` - Hands-on 1 (ProfileCard), Hands-on 2 (Login Form), Hands-on 3 (Product List)
 - `KotlinDasar_P4_Collections` - Hands-on 1 (filter, sortedBy, map)
+- `MyProfileApp` - Tugas praktikum My Profile App
 
 ## Screenshot
 
@@ -26,3 +27,7 @@
 ### Kotlin Dasar P4 - Hands-on 1
 
 ![Kotlin Dasar Hands-on 1](SS_kotlindasar_handson1.png)
+
+### My Profile App
+
+![My Profile App](SS_MyProfileApp.png)
