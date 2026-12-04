@@ -42,7 +42,11 @@ fun App() {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
+                    // LazyColumn (Latihan 3) tidak boleh berada di dalam verticalScroll
+                    .then(
+                        if (screen == Screen.Latihan3 || screen == Screen.Solusi3) Modifier
+                        else Modifier.verticalScroll(rememberScrollState())
+                    )
             ) {
                 if (screen != Screen.Menu) {
                     Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
