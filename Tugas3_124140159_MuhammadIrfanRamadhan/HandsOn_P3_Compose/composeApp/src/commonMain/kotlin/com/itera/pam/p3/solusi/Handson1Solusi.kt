@@ -35,7 +35,6 @@ fun ProfileCard(name: String, bio: String) {
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Avatar bulat: size dulu, lalu clip, lalu background
             Box(
                 modifier = Modifier.size(48.dp).clip(CircleShape).background(Color.Gray),
                 contentAlignment = Alignment.Center

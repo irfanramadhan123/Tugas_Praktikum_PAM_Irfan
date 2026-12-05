@@ -7,9 +7,9 @@ data class Product(val nama: String, val harga: Int, val stok: Int)
 
 fun produkDiAtasHarga(produk: List<Product>, minHarga: Int): List<String> {
     return produk
-        .filter { it.harga > minHarga }   // 1. saring harga di atas batas
-        .sortedBy { it.harga }            // 2. urutkan dari yang termurah
-        .map { it.nama }                  // 3. ambil namanya saja
+        .filter { it.harga > minHarga }
+        .sortedBy { it.harga }
+        .map { it.nama }
 }
 
 fun main() {
