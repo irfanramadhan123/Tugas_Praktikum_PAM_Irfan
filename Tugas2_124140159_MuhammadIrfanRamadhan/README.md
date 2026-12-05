@@ -1,25 +1,7 @@
-# Tugas 2 PAM - Coroutines, Flow, dan OOP
+# Tugas 2 PAM - News Feed Simulator
 
 **Nama:** Muhammad Irfan Ramadhan  
 **NIM:** 124140159  
 **Kelas PAM:** RA
 
-## Isi Folder
-
-- `HandsOn_P2_Coroutines_Flow` - Latihan 1 (async/await) dan Latihan 2 (Flow sensor suhu)
-- `KotlinDasar_P2_OOP` - Latihan 3 (sealed class NetworkResult)
-- `NewsFeedSimulator` - Tugas praktikum News Feed Simulator
-
-## Screenshot
-
-### Latihan 1
-
-![Latihan 1](SS_handson1.png)
-
-### Latihan 2
-
-![Latihan 2](SS_handson2.png)
-
-### Latihan 3
-
-![Latihan 3](SS_kotlindasar_handson3.png)
+Tugas praktikum ada di folder `NewsFeedSimulator`. Hands-on pertemuan 2 ada di repo [Hands-On_PAM](https://github.com/irfanramadhan123/Hands-On_PAM).
